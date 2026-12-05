@@ -1,0 +1,36 @@
+{
+  "name": "siro-2011",
+  "productName": "SIRO-2011",
+  "version": "1.0.0",
+  "description": "SIRO-2011 — Offline Desktop & CAD Reporting Software",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build-exe": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.siroapps.siro2011",
+    "productName": "SIRO-2011",
+    "directories": {
+      "output": "dist_installer"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "wall-penetration-report.html"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}
